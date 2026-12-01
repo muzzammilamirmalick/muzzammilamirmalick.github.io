@@ -465,6 +465,11 @@ export const experience = [
 
 export const education = [
   {
+    school: "McMaster University",
+    program: "Bachelor of Technology (BTech), Software Engineering, through the Mohawk to McMaster bridge program",
+    period: "Expected 2030",
+  },
+  {
     school: "Mohawk College",
     program: "Computer Systems Technology, Software Development (co-op diploma)",
     period: "Expected 2028",
