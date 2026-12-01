@@ -323,13 +323,11 @@ export const trainingTool = {
   },
 };
 
-// My intro video. It opens from the round video bubble in the corner of the desktop.
-// The files are in public/intro/. "peek" is a few silent seconds that loop inside the bubble.
+// My intro video. It opens from the "press me" tag in the corner of the desktop.
+// The files are in public/intro/.
 export const introVideo = {
   url: "/intro/intro.mp4",
   poster: "/intro/intro-poster.jpg",
-  peek: "/intro/peek.mp4",
-  peekPoster: "/intro/peek.jpg",
   length: "40 sec intro",
 };
 

@@ -106,7 +106,7 @@
       .project > :last-child {
         margin-bottom: 0;
       }
-      /* The round video bubble in the corner. It opens my intro video in a pop-up. */
+      /* The "press me" tag in the corner. It opens my intro video in a pop-up. */
       .peek {
         position: fixed;
         right: 1rem;
@@ -114,15 +114,7 @@
         z-index: 10;
         display: flex;
         align-items: center;
-        gap: 0.75rem;
-        padding: 0;
-        border: 0;
-        color: inherit;
-        background: none;
-        cursor: pointer;
-      }
-      .peek-tag {
-        position: relative;
+        gap: 0.6rem;
         padding: 0.45rem 0.7rem;
         border: 1px solid var(--amber);
         border-radius: 2px;
@@ -131,64 +123,19 @@
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
         font: 600 0.8125rem/1.3 ui-monospace, Consolas, monospace;
         white-space: nowrap;
-      }
-      /* The point of the speech tag: amber for the border, dark for the fill. */
-      .peek-tag::before,
-      .peek-tag::after {
-        content: "";
-        position: absolute;
-        top: 50%;
-        left: 100%;
-        border: 7px solid transparent;
-        transform: translateY(-50%);
-      }
-      .peek-tag::before {
-        border-left-color: var(--amber);
-      }
-      .peek-tag::after {
-        margin-left: -1.5px;
-        border-left-color: #12110d;
-      }
-      .peek-face {
-        position: relative;
-        width: 4.75rem;
-        height: 4.75rem;
-        border: 2px solid var(--amber);
-        border-radius: 50%;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-      }
-      .peek-face video {
-        display: block;
-        width: 100%;
-        height: 100%;
-        border-radius: 50%;
-        object-fit: cover;
+        cursor: pointer;
       }
       /* A small play badge, so it reads as a video you can press. */
       .peek-play {
-        position: absolute;
-        right: -0.125rem;
-        bottom: -0.125rem;
         display: grid;
         place-items: center;
         width: 1.5rem;
         height: 1.5rem;
-        border: 2px solid var(--bg);
-        border-radius: 50%;
+        border-radius: 2px;
         color: var(--bg);
         background: var(--amber);
         font-size: 0.625rem;
         line-height: 1;
-      }
-      /* On small screens the text runs to the edge, so the bubble is just a smaller face. */
-      @media (max-width: 40rem) {
-        .peek-tag {
-          display: none;
-        }
-        .peek-face {
-          width: 3.75rem;
-          height: 3.75rem;
-        }
       }
       .intro-dialog {
         width: min(56rem, calc(100% - 2rem));
@@ -293,12 +240,9 @@
         .project {
           transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
         }
-        /* The bubble shows up after the page has finished typing in, then pulses gently. */
+        /* The tag shows up after the page has finished typing in. */
         .peek {
           animation: rise 450ms ease-out 2200ms backwards;
-        }
-        .peek-face {
-          animation: pulse 2.4s ease-out 2.6s infinite;
         }
       }
       @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -331,14 +275,6 @@
         }
         50% {
           border-color: transparent;
-        }
-      }
-      @keyframes pulse {
-        from {
-          box-shadow: 0 0 0 0 rgba(255, 176, 0, 0.5);
-        }
-        to {
-          box-shadow: 0 0 0 14px rgba(255, 176, 0, 0);
         }
       }
       /* Slow and faint on purpose, so it is safe and the text stays easy to read. */
@@ -382,13 +318,10 @@
   </head>
   <body>
     <!-- simple-page-content -->
-    <!-- My intro video: the bubble in the corner opens it in a pop-up. -->
+    <!-- My intro video: the tag in the corner opens it in a pop-up. -->
     <button class="peek" type="button" aria-label="Play my 40 second intro video">
-      <span class="peek-tag" aria-hidden="true">&gt; psst... press me</span>
-      <span class="peek-face" aria-hidden="true">
-        <video src="/intro/peek.mp4" poster="/intro/peek.jpg" muted loop playsinline autoplay></video>
-        <span class="peek-play">&#9654;</span>
-      </span>
+      <span class="peek-play" aria-hidden="true">&#9654;</span>
+      <span aria-hidden="true">&gt; psst... press me</span>
     </button>
     <dialog class="intro-dialog" aria-label="My intro video">
       <div class="intro-dialog-bar">
@@ -426,11 +359,6 @@
       });
       // Esc or the Close button: stop the video so it never plays in the background.
       dialog.addEventListener("close", () => introVideo.pause());
-      // For reduced motion, the bubble shows a still photo instead of the moving clip.
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        peek.querySelector("video").removeAttribute("autoplay");
-        peek.querySelector("video").pause();
-      }
     </script>
   </body>
 </html>

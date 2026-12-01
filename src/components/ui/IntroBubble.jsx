@@ -1,4 +1,4 @@
-// A small round video of me that says "psst... press me". On a computer it floats in the
+// A small terminal style tag that says "psst... press me". On a computer it floats in the
 // corner. On a phone it is a slim card at the top of the home screen, so it never covers an app.
 // Pressing it opens my intro video in its own window (or full screen on a phone).
 import { useEffect, useRef, useState } from "react";
@@ -81,25 +81,14 @@ export default function IntroBubble({ ready, covered, compact = false }) {
             onClick={openVideo}
             aria-label={`Play my ${introVideo.length} video`}
           >
+            <span className="intro-bubble-play" aria-hidden="true">
+              <Icon name="play" size={14} />
+            </span>
             <span className="intro-bubble-tag" aria-hidden="true">
               <span className="intro-bubble-line">
                 <span className="intro-bubble-prompt">&gt;</span> {watched ? "watch again" : "psst... press me"}
               </span>
               <span className="intro-bubble-length">{introVideo.length}</span>
-            </span>
-            <span className="intro-bubble-face" aria-hidden="true">
-              <video
-                src={introVideo.peek}
-                poster={introVideo.peekPoster}
-                autoPlay={!reducedMotion}
-                muted
-                loop
-                playsInline
-                tabIndex={-1}
-              />
-              <span className="intro-bubble-play">
-                <Icon name="play" size={compact ? 12 : 14} />
-              </span>
             </span>
           </button>
           <button type="button" className="intro-bubble-hide" onClick={hide} aria-label="Hide the intro video bubble">
