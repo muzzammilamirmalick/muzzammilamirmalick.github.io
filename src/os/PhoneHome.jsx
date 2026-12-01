@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { playWindowClose, playWindowOpen } from "../audio/sounds.js";
 import WelcomeApp from "../apps/WelcomeApp.jsx";
 import Icon from "../components/ui/Icon.jsx";
+import IntroBubble from "../components/ui/IntroBubble.jsx";
 import AppIcon from "./AppIcon.jsx";
 import { appById, desktopApps, phoneDockAppIds } from "./appList.js";
 import { OsContext } from "./OsContext.js";
@@ -113,6 +114,7 @@ export default function PhoneHome({ whoamiMode, reboot }) {
       <div className="os phone-os">
         <TopBar />
         <main className="phone-home" inert={stack.length > 0}>
+          <IntroBubble compact ready={whoamiMode !== "waiting"} />
           <section className="phone-welcome" aria-label="Welcome">
             <WelcomeApp />
           </section>

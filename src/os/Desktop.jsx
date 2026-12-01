@@ -1,6 +1,7 @@
 // MuzzOS on a computer: the top bar, desktop icons, windows and dock.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
+import IntroBubble from "../components/ui/IntroBubble.jsx";
 import { playWindowClose, playWindowOpen } from "../audio/sounds.js";
 import AppIcon from "./AppIcon.jsx";
 import { appById, desktopApps, dockAppIds } from "./appList.js";
@@ -126,6 +127,7 @@ export default function Desktop({ whoamiMode, reboot }) {
             <AppIcon key={id} app={appById[id]} place="dock" isOpen={openIds.includes(id)} />
           ))}
         </nav>
+        <IntroBubble ready={siteRevealed} covered={openIds.includes("intro")} />
       </div>
     </OsContext.Provider>
   );

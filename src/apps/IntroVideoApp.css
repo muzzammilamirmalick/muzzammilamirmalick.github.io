@@ -1,0 +1,28 @@
+/* The video fills the whole window, with black bars if the window is a different shape. */
+.intro-video {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: #000;
+}
+
+.intro-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+/* Only shows if the browser blocked sound. It sits above the video controls.
+   It is centred with margins, because buttons already use transform for their press effect. */
+.intro-video-sound {
+  position: absolute;
+  right: 0;
+  bottom: 4rem;
+  left: 0;
+  gap: 0.5rem;
+  width: fit-content;
+  margin-inline: auto;
+}

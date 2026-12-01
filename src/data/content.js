@@ -323,6 +323,16 @@ export const trainingTool = {
   },
 };
 
+// My intro video. It opens from the round video bubble in the corner of the desktop.
+// The files are in public/intro/. "peek" is a few silent seconds that loop inside the bubble.
+export const introVideo = {
+  url: "/intro/intro.mp4",
+  poster: "/intro/intro-poster.jpg",
+  peek: "/intro/peek.mp4",
+  peekPoster: "/intro/peek.jpg",
+  length: "40 sec intro",
+};
+
 // To add a project, copy one block and change the values.
 // Status can be "Live", "Built", "Working on it" or "Planned". Live and Built projects are
 // shown first, then the ones in progress. Planned projects go in the "Coming later" folder.

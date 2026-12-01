@@ -14,6 +14,7 @@ const loaders = {
   flight: () => import("../apps/FlightProjectApp.jsx"),
   operations: () => import("../apps/OperationsDashboardApp.jsx"),
   training: () => import("../apps/TrainingSimulatorApp.jsx"),
+  intro: () => import("../apps/IntroVideoApp.jsx"),
   experience: () => import("../apps/ExperienceApp.jsx"),
   skills: () => import("../apps/SkillsApp.jsx"),
   certifications: () => import("../apps/CertificationsApp.jsx"),
@@ -41,6 +42,9 @@ export const apps = [
   // Hidden until profile.resume is set in content.js.
   { id: "resume", label: "Resume.pdf", icon: "resume", width: 320, height: 290, Component: lazy(loaders.resume), hidden: !profile.resume },
   { id: "trash", label: "Trash", icon: "trash", width: 400, height: 260, Component: lazy(loaders.trash) },
+  // My intro video. It opens from the round bubble in the corner, so it has no desktop icon.
+  // 880 by 532 fits a 16:9 video under the title bar.
+  { id: "intro", label: "intro.mp4", icon: "play", width: 880, height: 532, Component: lazy(loaders.intro), hidden: true },
   // Welcome opens by itself on arrival, so it has no desktop icon.
   { id: "welcome", label: "Welcome", icon: "spark", width: 360, height: 330, Component: WelcomeApp, hidden: true },
 ];
