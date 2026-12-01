@@ -2,6 +2,7 @@
 // vite.config.js runs this, so all of the content works without JavaScript in the browser.
 import {
   about,
+  buildcoachApp,
   certifications,
   detailing,
   education,
@@ -112,7 +113,7 @@ export function renderSimplePage() {
       <li>Built and launched <a href="${escape(mxmApp.url)}" target="_blank" rel="noopener noreferrer">mxmdetailing.com</a>, a full booking platform for my own detailing business, with React, C#, ASP.NET Core and Azure.</li>
       <li>Built My Sky, a live flight tracker fed by my own ADS-B antenna on a Raspberry Pi. <a href="${escape(flightApp.repo)}" target="_blank" rel="noopener noreferrer">Code on GitHub</a>.</li>
       <li>Built gesture control for my computer: both hands tracked at 60 fps, gestures I train myself and offline voice commands. <a href="https://github.com/muzzammilamirmalick/gesture-desktop" target="_blank" rel="noopener noreferrer">Code on GitHub</a>.</li>
-      <li>Built buildcoach, an AI coding coach in React and ASP.NET Core that reviews, explains and helps debug code without writing it for you.</li>
+      <li>Launched <a href="${escape(buildcoachApp.url)}" target="_blank" rel="noopener noreferrer">buildcoach</a>, an AI coding coach in React and ASP.NET Core on Azure that reviews, explains and helps debug code without writing it for you. <a href="${escape(buildcoachApp.repo)}" target="_blank" rel="noopener noreferrer">Code on GitHub</a>.</li>
       <li>Built two tools you can try now: <a href="${escape(operationsTool.url)}" target="_blank" rel="noopener noreferrer">${escape(operationsTool.name)}</a> and <a href="${escape(trainingTool.url)}" target="_blank" rel="noopener noreferrer">${escape(trainingTool.name)}</a>.</li>
       <li>Promoted through five roles at IKEA to acting warehouse supervisor, and ran my own detailing business to about 1,000 cars.</li>
       <li>Microsoft Certified: Azure Developer Associate (AZ-204), Azure AI Fundamentals (AI-900) and Azure Fundamentals (AZ-900), plus CompTIA A+.</li>

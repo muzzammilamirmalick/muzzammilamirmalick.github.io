@@ -120,9 +120,10 @@ export const journey = [
   },
   {
     when: "Nov 2026",
-    title: "Built buildcoach, an AI coding coach",
+    title: "Launched buildcoach, an AI coding coach",
     detail: "Explains, reviews and helps debug code in plain words, and leaves the building to you.",
-    status: "Built",
+    status: "Live",
+    link: "https://buildcoach.azurewebsites.net",
     icon: "projects",
   },
   {
@@ -270,18 +271,18 @@ export const flightApp = {
 // buildcoach. Projects and Simple view read from here.
 export const buildcoachApp = {
   name: "buildcoach",
-  status: "Built",
+  status: "Live",
+  url: "https://buildcoach.azurewebsites.net",
+  repo: "https://github.com/muzzammilamirmalick/buildcoach",
   description:
     "An AI coding coach that reviews, explains and helps debug your code in plain words, without writing it for you. Six tools, including a code review that scores readability and suggests fixes with before and after.",
-  tech: ["React", "Vite", "C#", "ASP.NET Core", "Claude API", "xUnit"],
+  tech: ["React", "Vite", "C#", "ASP.NET Core", "Claude API", "Azure", "xUnit"],
   highlights: [
     "Six tools behind one shared request path: plan, explain, review, translate, debug and comment",
-    "API key kept on the server, with a per-visitor free limit and bring-your-own-key option",
+    "Live on Azure App Service, where visitors bring their own API key; per-visitor rate limit",
     "Model replies checked for refusals, cut-off answers and invalid JSON before they reach the page",
     "Endpoint tests with a fake model, run by GitHub Actions",
   ],
-  // The code is in a private repository.
-  codeNote: "Code walkthrough available on request",
   image: {
     src: "/projects/buildcoach/home.webp",
     width: 1200,
@@ -368,7 +369,8 @@ export const projects = [
     description: buildcoachApp.description,
     tech: buildcoachApp.tech,
     status: buildcoachApp.status,
-    codeNote: buildcoachApp.codeNote,
+    url: buildcoachApp.url,
+    repo: buildcoachApp.repo,
     highlights: buildcoachApp.highlights, // Only Simple view lists these.
     image: buildcoachApp.image,
   },
