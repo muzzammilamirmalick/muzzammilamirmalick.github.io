@@ -439,6 +439,7 @@ export const experience = [
     role: "Hour of Code Volunteer",
     company: "Dr. Davey Elementary School",
     period: "Dec 2024 to May 2025",
+    location: "Hamilton",
     points: ["Taught elementary students to build their own games with block-based coding."],
   },
   {
