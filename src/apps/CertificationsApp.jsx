@@ -15,11 +15,16 @@ export default function CertificationsApp() {
               <span className="cert-name">{cert.name}</span>
               <StatusLabel status={cert.status} date={cert.date} />
             </div>
-            {cert.image && (
+            {cert.image && cert.url && (
               <a className="cert-image" href={cert.url} target="_blank" rel="noreferrer">
                 <img src={cert.image} alt={`${cert.name} certificate`} loading="lazy" />
                 <span className="cert-verify">Verify certificate</span>
               </a>
+            )}
+            {cert.image && !cert.url && (
+              <div className="cert-image">
+                <img src={cert.image} alt={`${cert.name} certificate`} loading="lazy" />
+              </div>
             )}
           </div>
         </li>

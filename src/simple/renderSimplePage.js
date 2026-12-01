@@ -115,7 +115,7 @@ export function renderSimplePage() {
       <li>Built buildcoach, an AI coding coach in React and ASP.NET Core that reviews, explains and helps debug code without writing it for you.</li>
       <li>Built two tools you can try now: <a href="${escape(operationsTool.url)}" target="_blank" rel="noopener noreferrer">${escape(operationsTool.name)}</a> and <a href="${escape(trainingTool.url)}" target="_blank" rel="noopener noreferrer">${escape(trainingTool.name)}</a>.</li>
       <li>Promoted through five roles at IKEA to acting warehouse supervisor, and ran my own detailing business to about 1,000 cars.</li>
-      <li>Microsoft Certified: Azure Developer Associate (AZ-204) and Azure AI Fundamentals (AI-900), plus CompTIA A+.</li>
+      <li>Microsoft Certified: Azure Developer Associate (AZ-204), Azure AI Fundamentals (AI-900) and Azure Fundamentals (AZ-900), plus CompTIA A+.</li>
     </ul>
   </section>
   <section>

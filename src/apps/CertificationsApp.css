@@ -47,8 +47,8 @@
   transition: transform 0.2s ease;
 }
 
-.cert-image:hover img,
-.cert-image:focus-visible img {
+a.cert-image:hover img,
+a.cert-image:focus-visible img {
   transform: scale(1.02);
 }
 

@@ -481,6 +481,7 @@ export const skills = [
 // { name: "Microsoft Azure Fundamentals (AZ-900)", status: "Earned", date: "June 2027" },
 // Earned ones are listed newest first.
 // image and url are optional: a picture of the certificate and the link to verify it.
+// Verify links are left out for now and shared when an employer asks.
 export const certifications = [
   { name: "Microsoft Certified: Azure Developer Associate (AZ-204)", status: "Earned", date: "November 2026" },
   { name: "Microsoft Certified: Azure AI Fundamentals (AI-900)", status: "Earned", date: "November 2026" },
@@ -489,10 +490,9 @@ export const certifications = [
     status: "Earned",
     date: "November 2026",
     image: "/certifications/foundational-csharp.webp",
-    url: "https://freecodecamp.org/certification/fcc26fe8de7-3980-49b0-ac7e-e56cce1c8cf8/foundational-c-sharp-with-microsoft",
   },
   { name: "CompTIA A+", status: "Earned", date: "June 2024" },
-  { name: "Microsoft Azure Fundamentals (AZ-900)", status: "In progress" },
+  { name: "Microsoft Certified: Azure Fundamentals (AZ-900)", status: "Earned" },
 ];
 
 // Everything in the MXM Detailing app.
