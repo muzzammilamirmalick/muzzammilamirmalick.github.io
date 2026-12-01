@@ -70,6 +70,12 @@ export const journey = [
     icon: "experience",
   },
   {
+    when: "Dec 2024",
+    title: "Hour of Code volunteer at Dr. Davey Elementary School",
+    detail: "Taught kids to build their own games with block-based coding, until May 2025.",
+    icon: "school",
+  },
+  {
     when: "2025",
     title: "Started Software Development at Mohawk College",
     icon: "school",
@@ -430,6 +436,12 @@ export const experience = [
     points: ["Tutored computer science and general subjects."],
   },
   {
+    role: "Hour of Code Volunteer",
+    company: "Dr. Davey Elementary School",
+    period: "Dec 2024 to May 2025",
+    points: ["Taught elementary students to build their own games with block-based coding."],
+  },
+  {
     role: "Team Lead",
     company: "Tim Hortons",
     period: "Oct 2022 to Feb 2024",
@@ -491,8 +503,8 @@ export const certifications = [
     date: "November 2026",
     image: "/certifications/foundational-csharp.webp",
   },
+  { name: "Microsoft Certified: Azure Fundamentals (AZ-900)", status: "Earned", date: "October 2026" },
   { name: "CompTIA A+", status: "Earned", date: "June 2024" },
-  { name: "Microsoft Certified: Azure Fundamentals (AZ-900)", status: "Earned" },
 ];
 
 // Everything in the MXM Detailing app.
