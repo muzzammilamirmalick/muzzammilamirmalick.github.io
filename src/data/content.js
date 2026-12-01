@@ -328,7 +328,7 @@ export const trainingTool = {
 export const introVideo = {
   url: "/intro/intro.mp4",
   poster: "/intro/intro-poster.jpg",
-  length: "40 sec intro",
+  length: "38 sec intro",
 };
 
 // To add a project, copy one block and change the values.
