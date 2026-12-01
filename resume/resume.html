@@ -21,7 +21,7 @@
       body {
         margin: 0;
         font-family: Arial, "Liberation Sans", Helvetica, sans-serif;
-        font-size: 9.8pt;
+        font-size: 9.6pt;
         line-height: 1.17;
         color: #111;
       }
@@ -53,7 +53,7 @@
       }
 
       h2 {
-        margin: 7pt 0 2pt;
+        margin: 6pt 0 2pt;
         padding-bottom: 1pt;
         border-bottom: 1.2pt solid #111;
         font-size: 11pt;
@@ -102,7 +102,7 @@
         Hamilton, ON | 289-689-1786 | muzzammilmalick@gmail.com | linkedin.com/in/muzzammil-malick-2a8346346 |
         github.com/muzzammilamirmalick | muzzammilamirmalick.github.io
       </p>
-      <p class="goal">Software development student seeking an 8-month co-op starting May 2027</p>
+      <p class="goal">Software Development student seeking an 8-month co-op starting May 2027</p>
     </header>
 
     <h2>Education</h2>
@@ -122,72 +122,22 @@
       <p><b>Foundational C# with Microsoft</b>, freeCodeCamp, Nov 2026</p>
     </div>
 
-    <h2>Experience</h2>
-    <div class="entry">
-      <div class="entry-top">
-        <span>Logistics Associate, Level 3 (Acting Warehouse Supervisor), IKEA</span><span class="right">Aug 2024 to present</span>
-      </div>
-      <div class="sub">
-        Burlington, ON. Promoted through five roles, from Warehouse to Acting Supervisor
-      </div>
-      <ul>
-        <li>Keyholder who opens and secures the building and runs the warehouse when managers are off site</li>
-        <li>
-          Found evening delivery staging lost 4 to 5 hours of labour per shift because two systems had no automated link; proposed
-          a system sync and route-based picking pod that was adopted, cutting up to 4 to 5 hours per shift
-        </li>
-        <li>
-          Built a web simulation to present the change to management, and a team operations dashboard for tasks, breaks and order
-          cutoffs (live since November 2026)
-        </li>
-        <li>
-          Store ambassador for the new Click &amp; Collect check-in system; led the rollout and built tools to train 15+ coworkers
-        </li>
-        <li>Ran home delivery operations: bookings, routing, freight, transfers, returns and refunds</li>
-      </ul>
-    </div>
-    <div class="entry">
-      <div class="entry-top"><span>Founder and Owner, MXM Detailing</span><span class="right">Jan 2022 to present</span></div>
-      <ul>
-        <li>
-          Started a mobile detailing business door to door with a wagon and grew it to about 1,000 cars and 100+ customers, including
-          dealerships on monthly retainers
-        </li>
-      </ul>
-    </div>
-    <div class="entry">
-      <div class="entry-top"><span>Academic Tutor, Tutor Teach</span><span class="right">Nov 2024 to Feb 2026</span></div>
-      <ul>
-        <li>
-          Tutored ~25 Grade 12 and first-year students in Python, Java, C++, data structures, algorithms, math and physics
-        </li>
-      </ul>
-    </div>
-    <div class="entry">
-      <div class="entry-top"><span>Hour of Code Volunteer, Dr. Davey Elementary School, Hamilton, ON</span><span class="right">Dec 2024 to May 2025</span></div>
-      <ul>
-        <li>Taught elementary students to build their own games with block-based coding</li>
-      </ul>
-    </div>
-    <div class="entry">
-      <div class="entry-top"><span>Team Lead, Tim Hortons, Burlington, ON</span><span class="right">Oct 2022 to Feb 2024</span></div>
-      <ul>
-        <li>Led shifts of 10 team members in a high-volume store, running daily operations and the drive-thru</li>
-      </ul>
+    <h2>Technical Skills</h2>
+    <div class="lines">
+      <p><b>Languages:</b> C#, Java, JavaScript, TypeScript, SQL, Python, HTML, CSS (learning C and C++)</p>
+      <p><b>Frameworks, data and testing:</b> ASP.NET Core, EF Core, React, Next.js, PostgreSQL, SQL Server, xUnit, Vitest, Playwright</p>
+      <p><b>Cloud and DevOps:</b> Azure (App Service, Static Web Apps, Container Apps), GitHub Actions, Git, Linux</p>
     </div>
 
     <h2>Projects</h2>
     <div class="entry">
       <div class="entry-top">
-        <span>MXM Booking Platform | Live at mxmdetailing.com</span><span class="right">React, C#, ASP.NET Core, SQL Server, Azure</span>
+        <span>MXM Booking Platform | mxmdetailing.com</span><span class="right">React, ASP.NET Core, EF Core, Azure SQL, Azure</span>
       </div>
       <ul>
-        <li>
-          Booking and quote system: customers build a package, upload car photos and send a request I approve or decline
-        </li>
-        <li>
-          Owner dashboard with 2FA login, customer records and retainer tracking; 380+ tests and a GitHub Actions pipeline
-        </li>
+        <li>Live booking system: package builder with real-time estimates, photo uploads compressed in-browser with GPS stripped</li>
+        <li>Dashboard secured with ASP.NET Core Identity and 2FA; photos behind 5-minute expiring links; rate-limited forms</li>
+        <li>380+ automated tests (xUnit, Vitest, Playwright end to end, axe accessibility) gating a GitHub Actions deploy to Azure</li>
       </ul>
     </div>
     <div class="entry">
@@ -195,50 +145,86 @@
         <span>My Sky Flight Tracker</span><span class="right">C#, ASP.NET Core, PostgreSQL, React, TypeScript, Raspberry Pi</span>
       </div>
       <ul>
-        <li>
-          Live map of planes over Hamilton from my own ADS-B antenna on a Raspberry Pi: a C# service polls the receiver, stores
-          sightings in PostgreSQL and serves a React map
-        </li>
-        <li>
-          Shows the compass direction and angle to spot each plane in the sky, with a day replay and stats page; xUnit and Vitest tests
-          in a GitHub Actions pipeline
-        </li>
+        <li>Raspberry Pi 5 ADS-B receiver feeding a .NET 10 background service that polls every 10 s and persists to PostgreSQL</li>
+        <li>8 REST endpoints over a pluggable data-source interface (OpenSky fallback); client computes bearing and elevation</li>
+        <li>EF Core with 30-day data retention; xUnit (in-memory SQLite) and Vitest suites run in a GitHub Actions pipeline</li>
       </ul>
     </div>
     <div class="entry">
       <div class="entry-top">
-        <span>buildcoach | Live at buildcoach.azurewebsites.net</span><span class="right">React, C#, ASP.NET Core, Claude API, Azure</span>
+        <span>BuildCoach | buildcoach.azurewebsites.net</span><span class="right">React, C#, ASP.NET Core, Claude API, Azure</span>
       </div>
       <ul>
-        <li>AI coding coach: six tools that review, explain and debug code in plain words, leaving the writing to the learner</li>
-        <li>Hosted on Azure; keys never stored or logged, per-visitor rate limit, validated model replies, xUnit tests</li>
+        <li>AI coding coach: 6 LLM endpoints (review, explain, debug, plan, translate, comment) on one shared request pipeline</li>
+        <li>Validates model output (refusals, truncation, bad JSON); per-visitor rate limiting; 16 xUnit tests with a mocked model</li>
       </ul>
     </div>
     <div class="entry">
-      <div class="entry-top"><span>MuzzOS Portfolio</span><span class="right">React, Vite, Motion, GitHub Actions</span></div>
+      <div class="entry-top"><span>MuzzOS Portfolio</span><span class="right">React, Vite, Motion, Vitest, GitHub Actions</span></div>
+      <ul>
+        <li>Browser desktop OS: window manager, CLI terminal, phone layout and a build-time no-JavaScript view; Lighthouse 90+</li>
+      </ul>
+    </div>
+
+    <h2>Experience</h2>
+    <div class="entry">
+      <div class="entry-top">
+        <span>Logistics Associate, Level 3 (Acting Warehouse Supervisor), IKEA</span><span class="right">Aug 2024 to present</span>
+      </div>
+      <div class="sub">Burlington, ON. Promoted through five roles to Acting Supervisor; store keyholder</div>
       <ul>
         <li>
-          Desktop-style OS in the browser with draggable windows, a working terminal and a phone mode; Lighthouse 90+
+          Analyzed the evening home-delivery staging workflow and traced a loss of 4 to 5 labour hours per shift to two
+          disconnected systems (delivery platform and picking system) with no automated data link
         </li>
+        <li>
+          Proposed an automated sync between the systems and a 3-person, route-sorted picking pod; adopted by management,
+          recovering up to 4 to 5 labour hours per shift
+        </li>
+        <li>
+          Built an interactive web simulation of the current and proposed process to present the business case, and a shift
+          operations dashboard (vanilla JavaScript) for orders, alerts, tasks and breaks, in daily use since Nov 2026
+        </li>
+        <li>
+          Led the Click &amp; Collect check-in rollout as store ambassador; built a React training simulator with hands-on modules
+          and a quiz that onboarded 15+ coworkers
+        </li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="entry-top"><span>Founder and Owner, MXM Detailing</span><span class="right">Jan 2022 to present</span></div>
+      <ul>
+        <li>Scaled from door-to-door sales to ~1,000 vehicles and 100+ clients, incl. dealership retainers; built its booking platform</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="entry-top"><span>Academic Tutor, Tutor Teach</span><span class="right">Nov 2024 to Feb 2026</span></div>
+      <ul>
+        <li>Taught Python, Java, C++, data structures and algorithms, math and physics to ~25 Grade 12 and first-year students</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="entry-top">
+        <span>Hour of Code Volunteer, Dr. Davey Elementary School, Hamilton, ON</span><span class="right">Dec 2024 to May 2025</span>
+      </div>
+      <ul>
+        <li>Introduced elementary students to programming logic by guiding them to build their own games in block-based code</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="entry-top"><span>Team Lead, Tim Hortons, Burlington, ON</span><span class="right">Oct 2022 to Feb 2024</span></div>
+      <ul>
+        <li>Led shifts of 10 team members in a high-volume store, coordinating daily operations and drive-thru service</li>
       </ul>
     </div>
     <div class="entry">
       <div class="entry-top"><span>Riipen Labs Client Projects</span><span class="right">March to April 2026</span></div>
       <ul>
         <li>
-          Project Lead for EduTutor (customer acquisition strategy, kept on track after two of four members left) and Operations Lead
-          for Art Circle of Alberta (revenue strategy and a new Next.js website)
+          Project Lead, EduTutor: customer-acquisition strategy, kept delivery on track after 2 of 4 members left. Operations Lead,
+          Art Circle of Alberta: revenue strategy and a new Next.js website
         </li>
       </ul>
-    </div>
-
-    <h2>Skills</h2>
-    <div class="lines">
-      <p><b>Languages:</b> C#, Java, JavaScript, TypeScript, SQL, Python, HTML, CSS (learning C and C++)</p>
-      <p>
-        <b>Frameworks and tools:</b> React, ASP.NET Core, Next.js, PostgreSQL, Git, GitHub Actions, Azure, Raspberry Pi, Linux, Visual
-        Studio, Excel
-      </p>
     </div>
   </body>
 </html>

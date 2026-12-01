@@ -6,7 +6,7 @@ const ikeaTitle = "Logistics Associate, Level 3 (Acting Warehouse Supervisor)";
 
 export const profile = {
   name: "Muzzammil Malick",
-  role: "Software development student at Mohawk College",
+  role: "Software Development student at Mohawk College",
   availability: "Looking for a May 2027 co-op",
   email: "muzzammilmalick@gmail.com",
   linkedin: "https://www.linkedin.com/in/muzzammil-malick-2a8346346/",
@@ -32,7 +32,7 @@ export const simpleBoot = [
 // The full About text. It appears in Simple view. Each string is one paragraph.
 export const about = [
   "I've been writing code since I was 8 and taking computers apart for almost as long. During COVID I turned that into a business, repairing phones and computers across the GTA and setting up home offices.",
-  `Today I'm a ${ikeaTitle} at IKEA, where I find what slows the team down and fix it. I study software development at Mohawk College, and I'm happiest where code meets hardware: embedded systems, aviation and logistics.`,
+  `Today I'm a ${ikeaTitle} at IKEA, where I find what slows the team down and fix it. I study Software Development at Mohawk College, and I'm happiest where code meets hardware: embedded systems, aviation and logistics.`,
   "I build things that work in the real world, and I'm looking for a May 2027 co-op where I can do that on a real team.",
 ];
 
@@ -120,7 +120,7 @@ export const journey = [
   },
   {
     when: "Nov 2026",
-    title: "Launched buildcoach, an AI coding coach",
+    title: "Launched BuildCoach, an AI coding coach",
     detail: "Explains, reviews and helps debug code in plain words, and leaves the building to you.",
     status: "Live",
     link: "https://buildcoach.azurewebsites.net",
@@ -268,9 +268,9 @@ export const flightApp = {
   ],
 };
 
-// buildcoach. Projects and Simple view read from here.
+// BuildCoach. Projects and Simple view read from here.
 export const buildcoachApp = {
-  name: "buildcoach",
+  name: "BuildCoach",
   status: "Live",
   url: "https://buildcoach.azurewebsites.net",
   repo: "https://github.com/muzzammilamirmalick/buildcoach",
@@ -287,7 +287,7 @@ export const buildcoachApp = {
     src: "/projects/buildcoach/home.webp",
     width: 1200,
     height: 750,
-    alt: "The buildcoach home page, with Pip the guide and the tools to pick from",
+    alt: "The BuildCoach home page, with Pip the guide and the tools to pick from",
   },
 };
 
@@ -413,10 +413,10 @@ export const experience = [
     period: "Aug 2024 to present",
     location: "Burlington",
     points: [
-      "Found that evening home delivery staging lost 4 to 5 hours of labour per shift because the delivery platform and the picking system had no automated link.",
-      "Proposed an automated sync and a 3-person picking pod that sorts carts by route. It was adopted and cuts up to 4 to 5 hours of staging per shift.",
-      "Built an interactive web simulation to present the old and new process to management.",
-      "Trained 15+ coworkers on the Click & Collect process using an interactive training page I built.",
+      "Analyzed the evening home delivery staging workflow and traced a loss of 4 to 5 labour hours per shift to two disconnected systems, the delivery platform and the picking system, with no automated data link.",
+      "Proposed an automated sync between the two systems and a 3-person picking pod that sorts carts by route. Management adopted it, recovering up to 4 to 5 labour hours per shift.",
+      "Built an interactive web simulation of the current and proposed process to present the business case, and a shift operations dashboard in daily use since November 2026.",
+      "Led the Click & Collect check-in rollout as store ambassador, and built a React training simulator with hands-on modules and a quiz that onboarded 15+ coworkers.",
     ],
   },
   {
