@@ -127,52 +127,6 @@
   }
 }
 
-/* Drone tracker: a drone flying across with a target box locked onto it. */
-.scene-tracker svg {
-  width: 100%;
-  height: 100%;
-}
-
-.tracker-grid {
-  stroke: var(--line);
-  stroke-width: 1;
-}
-
-.tracker-target {
-  fill: none;
-  stroke: var(--amber);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transform: translate(160px, 84px);
-  animation: tracker-fly 4s ease-in-out infinite alternate;
-}
-
-.tracker-box {
-  stroke: var(--text);
-}
-
-.tracker-text {
-  fill: var(--amber);
-  stroke: none;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  text-anchor: middle;
-}
-
-@keyframes tracker-fly {
-  0% {
-    transform: translate(70px, 115px);
-  }
-  50% {
-    transform: translate(160px, 60px);
-  }
-  100% {
-    transform: translate(250px, 105px);
-  }
-}
-
 /* Gesture control: a tracked hand drifting across, with the cursor following it. */
 .scene-hand svg {
   width: 100%;

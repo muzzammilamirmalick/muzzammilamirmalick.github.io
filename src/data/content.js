@@ -113,8 +113,20 @@ export const journey = [
     icon: "projects",
   },
   {
+    when: "Nov 2026",
+    title: "Built buildcoach, an AI coding coach",
+    detail: "Explains, reviews and helps debug code in plain words, and leaves the building to you.",
+    status: "Built",
+    icon: "projects",
+  },
+  {
+    when: "Nov 2026",
+    title: "Earned Azure AI Fundamentals and Azure Developer Associate",
+    icon: "certifications",
+  },
+  {
     when: "Now",
-    title: "Working on the Drone and Object Tracker",
+    title: "Looking for a May 2027 co-op",
     icon: "spark",
   },
 ];
@@ -249,6 +261,29 @@ export const flightApp = {
   ],
 };
 
+// buildcoach. Projects and Simple view read from here.
+export const buildcoachApp = {
+  name: "buildcoach",
+  status: "Built",
+  description:
+    "An AI coding coach that reviews, explains and helps debug your code in plain words, without writing it for you. Six tools, including a code review that scores readability and suggests fixes with before and after.",
+  tech: ["React", "Vite", "C#", "ASP.NET Core", "Claude API", "xUnit"],
+  highlights: [
+    "Six tools behind one shared request path: plan, explain, review, translate, debug and comment",
+    "API key kept on the server, with a per-visitor free limit and bring-your-own-key option",
+    "Model replies checked for refusals, cut-off answers and invalid JSON before they reach the page",
+    "Endpoint tests with a fake model, run by GitHub Actions",
+  ],
+  // The code is in a private repository.
+  codeNote: "Code walkthrough available on request",
+  image: {
+    src: "/projects/buildcoach/home.webp",
+    width: 1200,
+    height: 750,
+    alt: "The buildcoach home page, with Pip the guide and the tools to pick from",
+  },
+};
+
 // The two standalone tools in public/tools/. Their windows, Projects and Simple view
 // all read from here, so a change made once shows up everywhere.
 export const operationsTool = {
@@ -285,7 +320,7 @@ export const trainingTool = {
 // Status can be "Live", "Built", "Working on it" or "Planned". Live and Built projects are
 // shown first, then the ones in progress. Planned projects go in the "Coming later" folder.
 // To add a video preview, put the file in public/videos/ and
-// add a line like this to the project: video: "/videos/drone-tracker.mp4",
+// add a line like this to the project: video: "/videos/my-project.mp4",
 // "preview" picks the animated placeholder shown until there is a video.
 export const projects = [
   {
@@ -323,6 +358,15 @@ export const projects = [
     opensLabel: "Screenshots",
   },
   {
+    name: buildcoachApp.name,
+    description: buildcoachApp.description,
+    tech: buildcoachApp.tech,
+    status: buildcoachApp.status,
+    codeNote: buildcoachApp.codeNote,
+    highlights: buildcoachApp.highlights, // Only Simple view lists these.
+    image: buildcoachApp.image,
+  },
+  {
     name: operationsTool.name,
     description: operationsTool.description,
     tech: operationsTool.tech,
@@ -350,14 +394,6 @@ export const projects = [
     status: "Built",
     repo: "https://github.com/muzzammilamirmalick/gesture-desktop",
     preview: "hand",
-  },
-  {
-    name: "Drone and Object Tracker",
-    description:
-      "A computer vision system that detects and identifies small flying objects like a drone, tracks it across the frame, and locks on as it moves.",
-    tech: ["Python", "OpenCV", "Machine learning"],
-    status: "Working on it",
-    preview: "tracker",
   },
 ];
 
@@ -426,7 +462,7 @@ export const education = [
 export const skills = [
   {
     group: "Software",
-    items: ["C#", "Java", "SQL", "Python", "HTML", "CSS", "JavaScript"],
+    items: ["C#", "Java", "SQL", "Python", "HTML", "CSS", "JavaScript", "React", "ASP.NET Core"],
     learning: ["C", "C++"],
   },
   {
@@ -436,15 +472,18 @@ export const skills = [
   },
   {
     group: "Tools",
-    items: ["Git", "GitHub", "Visual Studio", "VS Code", "Linux"],
+    items: ["Git", "GitHub", "GitHub Actions", "Azure", "Visual Studio", "VS Code", "Linux"],
     learning: [],
   },
 ];
 
 // When you earn one, change its status and add the date, like this:
 // { name: "Microsoft Azure Fundamentals (AZ-900)", status: "Earned", date: "June 2027" },
+// Earned ones are listed newest first.
 // image and url are optional: a picture of the certificate and the link to verify it.
 export const certifications = [
+  { name: "Microsoft Certified: Azure Developer Associate (AZ-204)", status: "Earned", date: "November 2026" },
+  { name: "Microsoft Certified: Azure AI Fundamentals (AI-900)", status: "Earned", date: "November 2026" },
   {
     name: "Foundational C# with Microsoft",
     status: "Earned",
@@ -452,9 +491,8 @@ export const certifications = [
     image: "/certifications/foundational-csharp.webp",
     url: "https://freecodecamp.org/certification/fcc26fe8de7-3980-49b0-ac7e-e56cce1c8cf8/foundational-c-sharp-with-microsoft",
   },
+  { name: "CompTIA A+", status: "Earned", date: "June 2024" },
   { name: "Microsoft Azure Fundamentals (AZ-900)", status: "In progress" },
-  { name: "Microsoft Azure Developer Associate (AZ-204)", status: "Planned" },
-  { name: "Microsoft Azure AI Fundamentals (AI-900)", status: "Planned" },
 ];
 
 // Everything in the MXM Detailing app.
