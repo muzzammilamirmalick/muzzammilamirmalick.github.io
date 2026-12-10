@@ -7,7 +7,7 @@ import WelcomeApp from "../apps/WelcomeApp.jsx";
 import Icon from "../components/ui/Icon.jsx";
 import IntroBubble from "../components/ui/IntroBubble.jsx";
 import AppIcon from "./AppIcon.jsx";
-import { appById, desktopApps, phoneDockAppIds } from "./appList.js";
+import { appById, phoneSections } from "./appList.js";
 import { OsContext } from "./OsContext.js";
 import TopBar from "./TopBar.jsx";
 
@@ -106,9 +106,6 @@ export default function PhoneHome({ whoamiMode, reboot }) {
     [whoamiMode, reboot]
   );
 
-  // Apps in the dock are not repeated in the grid.
-  const gridApps = desktopApps.filter((app) => !phoneDockAppIds.includes(app.id));
-
   return (
     <OsContext.Provider value={os}>
       <div className="os phone-os">
@@ -118,17 +115,18 @@ export default function PhoneHome({ whoamiMode, reboot }) {
           <section className="phone-welcome" aria-label="Welcome">
             <WelcomeApp />
           </section>
-          <nav className="phone-grid" aria-label="Apps">
-            {gridApps.map((app) => (
-              <AppIcon key={app.id} app={app} place="phone" />
-            ))}
-          </nav>
-        </main>
-        <nav className="dock phone-dock" aria-label="Dock" inert={stack.length > 0}>
-          {phoneDockAppIds.map((id) => (
-            <AppIcon key={id} app={appById[id]} place="phone" />
+          {/* Grouped lists instead of one big icon grid, so it's clear where to start. */}
+          {phoneSections.map((section) => (
+            <nav className="phone-section" aria-label={section.title} key={section.title}>
+              <h2 className="phone-section-title">{section.title}</h2>
+              <div className="phone-list">
+                {section.apps.map(({ id, hint }) => (
+                  <AppIcon key={id} app={appById[id]} place="row" hint={hint} />
+                ))}
+              </div>
+            </nav>
           ))}
-        </nav>
+        </main>
         <AnimatePresence>
           {stack.map((id, index) => (
             <PhoneApp

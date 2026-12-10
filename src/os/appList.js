@@ -57,8 +57,40 @@ export const desktopApps = apps.filter((app) => !app.hidden);
 // The apps that always sit in the dock.
 export const dockAppIds = ["terminal", "projects", "operations", "training", "journey", "contact"];
 
-// A phone's dock only has room for four. The other apps are in the grid above it.
-export const phoneDockAppIds = ["terminal", "projects", "journey", "contact"];
+// The phone home screen groups the apps so a visitor can see where to start.
+// Each app gets one short hint under its name. Hidden apps (like Resume with no PDF) are skipped.
+export const phoneSections = [
+  {
+    title: "My work",
+    apps: [
+      { id: "projects", hint: "Everything I've built" },
+      { id: "detailing", hint: "The business I started" },
+      { id: "operations", hint: "Shift dashboard, in use at IKEA" },
+      { id: "training", hint: "Onboarded 15+ coworkers" },
+    ],
+  },
+  {
+    title: "About me",
+    apps: [
+      { id: "experience", hint: "Jobs and roles" },
+      { id: "journey", hint: "From age 8 to now" },
+      { id: "skills", hint: "Languages and tools" },
+      { id: "certifications", hint: "Azure and CompTIA" },
+      { id: "resume", hint: "Download the PDF" },
+      { id: "contact", hint: "Email, LinkedIn, GitHub" },
+    ],
+  },
+  {
+    title: "Extras",
+    apps: [
+      { id: "terminal", hint: "Type commands, find easter eggs" },
+      { id: "trash", hint: "Take a look" },
+    ],
+  },
+].map((section) => ({
+  ...section,
+  apps: section.apps.filter((entry) => appById[entry.id] && !appById[entry.id].hidden),
+}));
 
 // Quietly downloads the other apps once the browser is idle, so they open instantly later.
 export function preloadApps() {

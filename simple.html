@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Muzzammil Malick | Simple view</title>
+    <title>Muzzammil Malick | Quick view</title>
     <meta
       name="description"
-      content="Muzzammil Malick, Software Development student at Mohawk College looking for a May 2027 co-op. Projects, experience, skills and contact details on one page."
+      content="Muzzammil Malick, Software Development student at Mohawk College looking for a May 2027 co-op. Projects, experience, skills and contact details at a glance."
     />
     <meta name="theme-color" content="#0a0a08" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -14,98 +14,347 @@
     <style>
       :root {
         --bg: #0a0a08;
+        --surface: #12110d;
         --line: #2b2619;
         --amber: #ffb000;
         --amber-dim: #c2964a;
         --text: #ece6d8;
+        /* The second colour in the glitch split. Only ever a thin offset, never text. */
+        --split: #36e2d6;
+        --mono: ui-monospace, Consolas, monospace;
       }
       * {
         box-sizing: border-box;
       }
       body {
-        max-width: 44rem;
+        max-width: 64rem;
         margin: 0 auto;
-        padding: 2.5rem 1rem 4rem;
+        padding: 2.5rem 1rem 6rem;
         color: var(--text);
         background: var(--bg);
-        font: 1.0625rem/1.65 system-ui, sans-serif;
-      }
-      h1,
-      h2,
-      h3 {
-        line-height: 1.25;
-        font-family: ui-monospace, Consolas, monospace;
+        font: 1rem/1.55 system-ui, sans-serif;
       }
       h1 {
-        margin: 0 0 0.5rem;
-        color: var(--amber);
-        font-size: clamp(2rem, 7vw, 2.75rem);
-      }
-      h2 {
-        margin: 0 0 1rem;
-        font-size: 1.375rem;
-      }
-      h3 {
         margin: 0 0 0.25rem;
         color: var(--amber);
-        font-size: 1.0625rem;
+        font: 700 clamp(2rem, 7vw, 3rem) / 1.1 var(--mono);
       }
       p {
-        margin: 0 0 0.75rem;
+        margin: 0;
       }
       a {
         color: var(--amber);
       }
-      section {
-        margin-top: 2.5rem;
-        padding-top: 2rem;
-        border-top: 1px solid var(--line);
-      }
-      section h2:not(:first-child) {
-        margin-top: 2rem;
-      }
       ul {
+        margin: 0;
         padding: 0;
         list-style: none;
       }
-      .points {
-        margin: 0.5rem 0 0.75rem;
-        padding-left: 1.25rem;
+      header {
+        margin-bottom: 2rem;
       }
-      ul.points {
-        list-style: disc;
-      }
-      .stack > li {
-        margin-bottom: 1.25rem;
+      .highlight {
+        color: var(--amber);
       }
       .links {
         display: flex;
         flex-wrap: wrap;
         gap: 0.5rem 1.25rem;
-        margin: 1rem 0;
+        margin: 0.875rem 0 0;
+        font-family: var(--mono);
+        font-size: 0.9375rem;
       }
-      .highlight {
+      .hint {
+        margin-top: 1.25rem;
+        color: var(--amber-dim);
+        font: 0.8125rem var(--mono);
+      }
+      .hint::before {
+        content: "> ";
+      }
+      .hint-hover {
+        display: none;
+      }
+      @media (hover: hover) and (min-width: 760px) {
+        .hint-hover {
+          display: inline;
+        }
+        .hint-touch {
+          display: none;
+        }
+      }
+
+      /* ---------- The bubbles ---------- */
+
+      .bubbles {
+        display: grid;
+        /* minmax(0, ...) stops long content from stretching the column past the screen. */
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75rem;
+      }
+      .bubble {
+        position: relative;
+      }
+      .bubble-card {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 1.75rem;
+        background: var(--surface);
+      }
+      /* Faint scanlines inside every bubble. */
+      .bubble-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(to bottom, rgba(255, 176, 0, 0.035) 0 1px, transparent 1px 4px);
+      }
+      .bubble-face {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: baseline;
+        gap: 0 0.75rem;
+        width: 100%;
+        padding: 1rem 1.25rem;
+        border: 0;
+        color: inherit;
+        background: none;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      .bubble-face:focus-visible {
+        outline: 2px solid var(--amber);
+        outline-offset: -4px;
+        border-radius: 1.75rem;
+      }
+      .bubble-index {
+        grid-row: span 2;
+        color: var(--amber-dim);
+        font: 0.75rem var(--mono);
+      }
+      /* The title carries two copies of itself (data-text) for the glitch split. */
+      .bubble-title,
+      .glitch {
+        position: relative;
+        display: inline-block;
+      }
+      .bubble-title {
         color: var(--amber);
+        font: 700 1.25rem/1.2 var(--mono);
+      }
+      .bubble-title::before,
+      .bubble-title::after,
+      .glitch::before,
+      .glitch::after {
+        content: attr(data-text);
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+      }
+      .bubble-title::before,
+      .glitch::before {
+        color: var(--split);
+        transform: translateX(-2px);
+      }
+      .bubble-title::after,
+      .glitch::after {
+        color: #ff4d3d;
+        transform: translateX(2px);
+      }
+      .bubble-teaser {
+        color: var(--amber-dim);
+        font: 0.875rem var(--mono);
+      }
+      .bubble-detail {
+        display: none;
+        overflow-wrap: anywhere;
+        padding: 0 1.25rem 1.25rem;
+        font-size: 0.9375rem;
+      }
+
+      /* The details inside a bubble. */
+      .items {
+        display: grid;
+        gap: 0.75rem;
+        padding-top: 0.75rem;
+        border-top: 1px dashed var(--line);
+      }
+      .items.tight {
+        gap: 0.4rem;
+      }
+      .items.tight li::before {
+        content: "› ";
+        color: var(--amber);
+      }
+      .timeline li {
+        display: grid;
+        grid-template-columns: 5.5rem 1fr;
+        gap: 0.5rem;
+      }
+      .items.timeline li::before {
+        content: none;
+      }
+      .when {
+        color: var(--amber);
+        font: 0.75rem/1.9 var(--mono);
+      }
+      .item-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem 0.5rem;
       }
       .meta {
         color: var(--amber-dim);
-        font-size: 0.9375rem;
-      }
-      .status {
-        margin-left: 0.25rem;
-        color: var(--amber-dim);
-        font-family: ui-monospace, Consolas, monospace;
         font-size: 0.8125rem;
-        font-weight: 400;
       }
-      .project {
-        padding: 1rem;
+      .group {
+        margin: 0.75rem 0 0.375rem;
+        color: var(--amber-dim);
+        font: 0.75rem var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .bubble-detail > .group:first-child {
+        margin-top: 0;
+        padding-top: 0.75rem;
+        border-top: 1px dashed var(--line);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.375rem;
+      }
+      .chip {
+        padding: 0.1rem 0.5rem;
         border: 1px solid var(--line);
-        border-radius: 6px;
+        border-radius: 999px;
+        color: var(--text);
+        font: 0.75rem var(--mono);
+        white-space: nowrap;
       }
-      .project > :last-child {
-        margin-bottom: 0;
+      .item-head .chip {
+        border-color: var(--amber-dim);
+        color: var(--amber);
       }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+        padding-top: 0.75rem;
+        border-top: 1px dashed var(--line);
+        color: var(--amber-dim);
+        font-size: 0.75rem;
+      }
+      .stats strong {
+        display: block;
+        color: var(--amber);
+        font: 700 1.25rem var(--mono);
+      }
+      .bubble-detail .meta:last-child {
+        margin-top: 0.75rem;
+      }
+
+      /* Open: the bubble lights up and shows its details. */
+      .bubble.open .bubble-card {
+        border-color: var(--amber);
+      }
+      .bubble.open .bubble-detail {
+        display: block;
+      }
+
+      /* Phones and small windows: one bubble per row. Tapping opens it in place. */
+      @media (max-width: 759px) {
+        .bubble-card {
+          border-radius: 1.5rem;
+        }
+        .bubble:focus-within .bubble-card {
+          border-color: var(--amber);
+        }
+        .bubble:focus-within .bubble-detail {
+          display: block;
+        }
+      }
+
+      /* Computers: three bubbles a row. Hovering one zooms it in, over its neighbours. */
+      @media (min-width: 760px) {
+        .bubbles {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 1.25rem;
+        }
+        /* The bubble keeps its place in the grid; its card floats above when zoomed. */
+        .bubble {
+          height: 8.5rem;
+        }
+        .bubble-card {
+          position: absolute;
+          top: 0;
+          right: 0;
+          left: 0;
+          min-height: 100%;
+          border-radius: 2.25rem;
+          transform-origin: top center;
+          transition:
+            transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 220ms ease,
+            border-color 220ms ease,
+            border-radius 220ms ease;
+        }
+        .bubble-face {
+          grid-template-columns: 1fr;
+          align-content: center;
+          gap: 0.375rem;
+          min-height: 8.5rem;
+          padding: 1.25rem 1.5rem;
+        }
+        .bubble-index {
+          grid-row: auto;
+        }
+        .bubble-title {
+          font-size: 1.5rem;
+        }
+        /* The zoomed bubble is wider than its slot. Edge columns grow inward so they stay on screen. */
+        .bubble:is(:hover, :focus-within, .open) .bubble-card {
+          z-index: 5;
+          right: -2rem;
+          left: -2rem;
+          border-color: var(--amber);
+          border-radius: 1.25rem;
+          box-shadow:
+            0 24px 60px rgba(0, 0, 0, 0.7),
+            -3px 0 0 rgba(54, 226, 214, 0.25),
+            3px 0 0 rgba(255, 77, 61, 0.25);
+          transform: scale(1.03);
+        }
+        .bubble:nth-child(3n + 1):is(:hover, :focus-within, .open) .bubble-card {
+          right: -4rem;
+          left: 0;
+          transform-origin: top left;
+        }
+        .bubble:nth-child(3n):is(:hover, :focus-within, .open) .bubble-card {
+          right: 0;
+          left: -4rem;
+          transform-origin: top right;
+        }
+        .bubble:is(:hover, :focus-within, .open) .bubble-detail {
+          display: block;
+        }
+        .bubble:is(:hover, :focus-within, .open) .bubble-face {
+          min-height: 0;
+          padding-bottom: 0.75rem;
+        }
+        /* One bubble open at a time: a pinned bubble steps back while you hover another. */
+        .bubbles:has(.bubble:hover) .bubble.open:not(:hover) .bubble-card {
+          z-index: 4;
+        }
+      }
+
+      /* ---------- The intro video tag and pop-up ---------- */
+
       /* The "press me" tag in the corner. It opens my intro video in a pop-up. */
       .peek {
         position: fixed;
@@ -119,13 +368,12 @@
         border: 1px solid var(--amber);
         border-radius: 2px;
         color: var(--amber);
-        background: #12110d;
+        background: var(--surface);
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
-        font: 600 0.8125rem/1.3 ui-monospace, Consolas, monospace;
+        font: 600 0.8125rem/1.3 var(--mono);
         white-space: nowrap;
         cursor: pointer;
       }
-      /* A small play badge, so it reads as a video you can press. */
       .peek-play {
         display: grid;
         place-items: center;
@@ -155,8 +403,8 @@
         padding: 0.4rem 0.6rem;
         border-bottom: 1px solid var(--line);
         color: var(--amber);
-        background: #12110d;
-        font: 0.8125rem ui-monospace, Consolas, monospace;
+        background: var(--surface);
+        font: 0.8125rem var(--mono);
       }
       .intro-dialog-close {
         padding: 0.2rem 0.7rem;
@@ -173,9 +421,10 @@
         aspect-ratio: 16 / 9;
         background: #000;
       }
-      /* The old monitor look: a faint grid behind the page and scanlines over it. */
-      .crt,
-      .boot {
+
+      /* ---------- The old monitor look ---------- */
+
+      .crt {
         display: none;
       }
       @media screen {
@@ -188,93 +437,137 @@
         .crt {
           position: fixed;
           inset: 0;
-          z-index: 1;
+          z-index: 20;
           display: block;
           pointer-events: none;
-          background: repeating-linear-gradient(
-            to bottom,
-            rgba(0, 0, 0, 0.2) 0 1px,
-            transparent 1px 3px
-          );
+          background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
         }
       }
-      /* All of the motion. It is skipped for reduced motion and printing. */
+
+      /* ---------- Motion. Skipped for reduced motion and printing. ---------- */
+
       @media screen and (prefers-reduced-motion: no-preference) {
         .crt {
           animation: flicker 5s ease-in-out infinite;
         }
-        .boot {
-          display: grid;
-          justify-items: start;
-          margin-bottom: 2rem;
-          color: var(--amber);
-          font: 0.875rem/1.6 ui-monospace, Consolas, monospace;
+        header {
+          animation: rise 350ms ease-out backwards;
         }
-        /* Each line grows one letter at a time. The right border is the cursor. */
-        .boot-line {
-          width: calc(var(--chars) * 1ch + 0.5em);
-          overflow: hidden;
-          white-space: pre;
-          border-right: 0.5em solid transparent;
-          animation:
-            type 300ms var(--typing) calc(var(--line) * 350ms) backwards,
-            cursor 350ms calc(var(--line) * 350ms);
+        /* The bubbles pop in one after another, quickly, so the page is usable right away. */
+        .bubble {
+          animation: pop 380ms cubic-bezier(0.22, 1, 0.36, 1) calc(80ms + var(--i) * 45ms) backwards;
         }
-        .boot-line:last-child {
-          animation:
-            type 300ms var(--typing) calc(var(--line) * 350ms) backwards,
-            blink 1s step-end calc(var(--line) * 350ms) infinite;
+        /* Every few seconds a bubble's title glitches for a moment. Each one on its own beat. */
+        .bubble-title::before {
+          animation: split-a 7s steps(1) calc(var(--i) * 0.9s) infinite;
         }
-        /* The real content appears once the last line has been typed. */
-        header,
-        section {
-          animation: rise 450ms ease-out 1400ms backwards;
+        .bubble-title::after {
+          animation: split-b 7s steps(1) calc(var(--i) * 0.9s) infinite;
         }
-        section:nth-child(n + 2) {
-          animation-delay: 1500ms;
+        .glitch::before {
+          animation: split-a 6s steps(1) 0.6s infinite;
         }
-        /* The script at the bottom of the page adds this when a heading scrolls into view. */
-        h2.in-view {
-          animation: heading 550ms steps(14) both;
+        .glitch::after {
+          animation: split-b 6s steps(1) 0.6s infinite;
         }
-        .project {
-          transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+        /* Opening a bubble plays a short, sharper glitch as it zooms. */
+        .bubble.open .bubble-card,
+        .bubble:focus-within .bubble-card {
+          animation: zap 260ms steps(4);
         }
-        /* The tag shows up after the page has finished typing in. */
+        .bubble.open .bubble-title::before,
+        .bubble.open .bubble-title::after,
+        .bubble:focus-within .bubble-title::before,
+        .bubble:focus-within .bubble-title::after {
+          animation-duration: 260ms;
+          animation-delay: 0s;
+          animation-iteration-count: 1;
+        }
+        .bubble-detail {
+          animation: fade 220ms ease-out 60ms backwards;
+        }
         .peek {
-          animation: rise 450ms ease-out 2200ms backwards;
+          animation: rise 350ms ease-out 900ms backwards;
         }
       }
-      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-        .project:hover {
-          border-color: var(--amber-dim);
-          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-          transform: translateY(-3px);
+      @media (hover: hover) and (min-width: 760px) and (prefers-reduced-motion: no-preference) {
+        .bubble:hover .bubble-card {
+          animation: zap 260ms steps(4);
+        }
+        .bubble:hover .bubble-title::before,
+        .bubble:hover .bubble-title::after {
+          animation-duration: 260ms;
+          animation-delay: 0s;
+          animation-iteration-count: 1;
         }
       }
       @keyframes rise {
         from {
           opacity: 0;
-          transform: translateY(14px);
+          transform: translateY(10px);
         }
       }
-      @keyframes type {
+      @keyframes pop {
         from {
-          width: 0;
+          opacity: 0;
+          transform: scale(0.92);
         }
       }
-      @keyframes cursor {
-        from,
-        to {
-          border-color: var(--amber);
+      @keyframes fade {
+        from {
+          opacity: 0;
         }
       }
-      @keyframes blink {
+      /* A few frames of slices and jitter, then still. */
+      @keyframes zap {
         0% {
-          border-color: var(--amber);
+          clip-path: inset(10% 0 55% 0);
+          translate: -4px 0;
+        }
+        25% {
+          clip-path: inset(60% 0 8% 0);
+          translate: 4px 0;
         }
         50% {
-          border-color: transparent;
+          clip-path: inset(30% 0 30% 0);
+          translate: -2px 0;
+        }
+        75% {
+          clip-path: inset(0);
+          translate: 1px 0;
+        }
+      }
+      /* The coloured copies of a title flash on for a couple of frames, sliced. */
+      @keyframes split-a {
+        0%,
+        96% {
+          opacity: 0;
+        }
+        97% {
+          opacity: 0.85;
+          clip-path: inset(0 0 55% 0);
+          translate: -3px 0;
+        }
+        98.5% {
+          opacity: 0.85;
+          clip-path: inset(60% 0 0 0);
+          translate: 2px 0;
+        }
+      }
+      @keyframes split-b {
+        0%,
+        96% {
+          opacity: 0;
+        }
+        97% {
+          opacity: 0.85;
+          clip-path: inset(50% 0 10% 0);
+          translate: 3px 0;
+        }
+        98.5% {
+          opacity: 0.85;
+          clip-path: inset(0 0 70% 0);
+          translate: -2px 0;
         }
       }
       /* Slow and faint on purpose, so it is safe and the text stays easy to read. */
@@ -283,35 +576,35 @@
           opacity: 0.7;
         }
       }
-      /* Types the heading in, with a small glitch at the end. */
-      @keyframes heading {
-        from {
-          clip-path: inset(0 100% 0 0);
-        }
-        70% {
-          clip-path: inset(0);
-          text-shadow: -3px 0 var(--amber);
-          transform: translateX(3px);
-        }
-        85% {
-          text-shadow: 3px 0 var(--amber-dim);
-          transform: translateX(-2px);
-        }
-        to {
-          clip-path: inset(0);
-        }
-      }
-      /* Prints cleanly on white paper, for recruiters who print a copy. */
+
+      /* Prints every bubble open, on white paper, for recruiters who print a copy. */
       @media print {
-        .peek {
+        .peek,
+        .hint {
           display: none;
         }
         :root {
           --bg: #fff;
+          --surface: #fff;
           --line: #bbb;
           --amber: #000;
           --amber-dim: #444;
           --text: #000;
+        }
+        .bubbles {
+          display: block;
+        }
+        .bubble {
+          height: auto;
+          margin-bottom: 0.75rem;
+          break-inside: avoid;
+        }
+        .bubble-card {
+          position: static;
+          border-radius: 8px;
+        }
+        .bubble-detail {
+          display: block;
         }
       }
     </style>
@@ -330,21 +623,41 @@
       </div>
       <video src="/intro/intro.mp4" poster="/intro/intro-poster.jpg" controls playsinline preload="none"></video>
     </dialog>
-    <!-- The only script here. It plays each heading's animation once, after the boot lines,
-         and opens and closes the intro video pop-up. -->
+    <!-- The only script here. Hover and focus already open the bubbles with CSS alone.
+         This adds clicking to keep one open, and opens and closes the intro video pop-up. -->
     <script>
-      const observer = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add("in-view");
-          observer.unobserve(entry.target);
-        }
-      });
-      setTimeout(() => {
-        document.querySelectorAll("h2").forEach((heading) => observer.observe(heading));
-      }, 1400);
+      const bubbles = [...document.querySelectorAll(".bubble")];
 
-      // The intro video pop-up. Pressing the bubble counts as a click, so it can play with sound.
+      function setOpen(bubble, open) {
+        bubble.classList.toggle("open", open);
+        bubble.querySelector(".bubble-face").setAttribute("aria-expanded", String(open));
+      }
+
+      // Clicking (or tapping) a bubble keeps it open, and closes any other.
+      for (const bubble of bubbles) {
+        bubble.querySelector(".bubble-face").addEventListener("click", (event) => {
+          const opening = !bubble.classList.contains("open");
+          bubbles.forEach((other) => setOpen(other, other === bubble && opening));
+          // A tap that closes the bubble should also drop focus, or CSS keeps it open on phones.
+          if (!opening) event.currentTarget.blur();
+          // On a phone, bring the opened bubble to the top of the screen.
+          if (opening && window.matchMedia("(max-width: 759px)").matches) {
+            bubble.scrollIntoView({ block: "start", behavior: "smooth" });
+          }
+        });
+      }
+
+      // Clicking anywhere else, or pressing Esc, closes the open bubble.
+      document.addEventListener("click", (event) => {
+        if (!event.target.closest(".bubble")) bubbles.forEach((bubble) => setOpen(bubble, false));
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || document.querySelector(".intro-dialog[open]")) return;
+        bubbles.forEach((bubble) => setOpen(bubble, false));
+        if (document.activeElement?.closest(".bubble")) document.activeElement.blur();
+      });
+
+      // The intro video pop-up. Pressing the tag counts as a click, so it can play with sound.
       const peek = document.querySelector(".peek");
       const dialog = document.querySelector(".intro-dialog");
       const introVideo = dialog.querySelector("video");

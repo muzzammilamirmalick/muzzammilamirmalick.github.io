@@ -1,10 +1,17 @@
 <!doctype html>
 <!--
   The source for public/resume.pdf. Edit this file, then rebuild the PDF with:
-    "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless --no-pdf-header-footer --print-to-pdf=public/resume.pdf resume/resume.html
+    "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="C:/Users/muzza/portfolio/public/resume.pdf" "file:///C:/Users/muzza/portfolio/resume/resume.html"
+  Use full paths: with short ones Chrome can quietly keep the old PDF.
   It has to stay on one Letter page.
   The font is Carlito, the free twin of Calibri. On Windows it uses Calibri, which has the
   same letter widths, so the layout and the one-page fit stay the same.
+
+  Layout rules (based on Jake's Resume):
+  - Section order: Education, Experience, Projects, Certifications, Technical Skills.
+  - The only thing on the far right is the dates of a job. Nothing else goes there.
+  - Links show a word (LinkedIn, GitHub, Portfolio) with the link behind it. Email stays as is.
+  - Every job has the same number of bullets, give or take one.
 -->
 <html lang="en">
 <head>
@@ -13,18 +20,21 @@
 <style>
 @page { size: Letter; margin: 0.45in 0.55in 0.4in; }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: Carlito, Calibri, Arial, sans-serif; font-size: 10.5pt; line-height: 1.26; color: #111; }
+body { margin: 0; font-family: Carlito, Calibri, Arial, sans-serif; font-size: 10.5pt; line-height: 1.19; color: #111; }
 a { color: inherit; text-decoration: none; }
-h1 { margin: 0; font-size: 22pt; line-height: 1.05; text-align: center; letter-spacing: 0.3px; }
+.contact a { text-decoration: underline; text-underline-offset: 1.5px; }
+h1 { margin: 0; font-size: 24pt; line-height: 1.05; text-align: center; font-variant: small-caps; letter-spacing: 0.5px; }
 .contact { margin: 3px 0 1px; text-align: center; font-size: 10pt; }
 .contact span + span::before { content: " | "; color: #666; }
 .goal { margin: 0; text-align: center; font-size: 10pt; font-style: italic; color: #333; }
-h2 { margin: 8px 0 3px; padding-bottom: 1px; border-bottom: 1.2px solid #111; font-size: 11pt; letter-spacing: 1px; text-transform: uppercase; }
+h2 { margin: 7px 0 3px; padding-bottom: 1px; border-bottom: 1px solid #111; font-size: 12pt; font-weight: normal; font-variant: small-caps; letter-spacing: 0.6px; }
 .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .row > :last-child { flex-shrink: 0; white-space: nowrap; }
+.entry { margin-top: 3px; }
+.entry:first-of-type { margin-top: 0; }
 .sub { font-style: italic; }
 .tech { font-style: italic; color: #222; }
-ul { margin: 1px 0 3px; padding-left: 15px; }
+ul { margin: 1px 0 2px; padding-left: 15px; }
 li { margin: 0 0 1px; }
 p { margin: 0; }
 .skills p { margin: 0 0 1px; }
@@ -34,77 +44,98 @@ p { margin: 0; }
 
 <h1>Muzzammil Malick</h1>
 <div class="contact">
-  <span>Hamilton, ON</span><span>289-689-1786</span><span><a href="mailto:muzzammilmalick@gmail.com">muzzammilmalick@gmail.com</a></span><span><a href="https://linkedin.com/in/muzzammil-malick-2a8346346">linkedin.com/in/muzzammil-malick-2a8346346</a></span>
-</div>
-<div class="contact">
-  <span><a href="https://github.com/muzzammilamirmalick">github.com/muzzammilamirmalick</a></span><span><a href="https://muzzammilamirmalick.github.io">muzzammilamirmalick.github.io</a></span>
+  <span>Hamilton, ON</span><span>289-689-1786</span><span><a href="mailto:muzzammilmalick@gmail.com">muzzammilmalick@gmail.com</a></span><span><a href="https://linkedin.com/in/muzzammil-malick-2a8346346">LinkedIn</a></span><span><a href="https://github.com/muzzammilamirmalick">GitHub</a></span><span><a href="https://muzzammilamirmalick.github.io">Portfolio</a></span>
 </div>
 <p class="goal">Software Development student seeking an 8-month co-op starting May 2027</p>
 
 <h2>Education</h2>
-<div class="row"><b>Mohawk College, Hamilton, ON</b><span>Expected 2028</span></div>
+<div class="entry">
+<p><b>Mohawk College</b>, Hamilton, ON</p>
 <p class="sub">Advanced Diploma, Computer Systems Technology: Software Development (Co-op)</p>
-<div class="row"><span><b>McMaster University</b>, B.Tech., Software Engineering Technology (Degree Completion Program)</span><span>Planned, 2028 – 2030</span></div>
-
-<h2>Technical Skills</h2>
-<div class="skills">
-<p><b>Languages:</b> C#, Java, JavaScript, TypeScript, Python, SQL, HTML/CSS; familiar with C and C++</p>
-<p><b>Frameworks:</b> ASP.NET Core, Entity Framework Core, React, Next.js, OpenCV, MediaPipe</p>
-<p><b>Data and Testing:</b> PostgreSQL, SQL Server, Azure SQL, SQLite, xUnit, Vitest, Playwright, pytest</p>
-<p><b>Cloud and Tools:</b> Azure (App Service, Static Web Apps, Container Apps), GitHub Actions CI/CD, Git, Linux, Raspberry Pi</p>
+<p class="sub">Bridge pathway to McMaster University, B.Tech., Software Engineering Technology (Degree Completion)</p>
 </div>
 
-<h2>Certifications</h2>
-<p><b>Microsoft Certified:</b> Azure Developer Associate (AZ-204), Nov 2026; Azure AI Fundamentals (AI-900), Nov 2026; Azure Fundamentals (AZ-900), Oct 2026. <b>CompTIA A+</b>, Jun 2024. <b>Foundational C# with Microsoft</b> (freeCodeCamp), Nov 2026</p>
+<h2>Experience</h2>
+<div class="entry">
+<div class="row"><span><b>Logistics Associate, Level 3 (Acting Warehouse Supervisor)</b> | <span class="sub">IKEA, Burlington, ON</span></span><span>Aug 2024 &ndash; Present</span></div>
+<ul>
+<li>Promoted through five roles to acting warehouse supervisor and keyholder; run operations when managers are off site</li>
+<li>Traced 4&ndash;5 lost labour hours per shift to two unlinked order systems; pitched an automated data sync and a route-based picking pod with a JavaScript workflow simulation, which management adopted, recovering that time</li>
+<li>Built a team operations dashboard (HTML, CSS, JavaScript) in daily use since Nov 2026, and a React training simulator that onboarded 15+ coworkers for the Click &amp; Collect rollout I led as store ambassador</li>
+</ul>
+</div>
+<div class="entry">
+<div class="row"><span><b>Founder and Owner</b> | <span class="sub">MXM Detailing, Greater Toronto Area</span></span><span>Jan 2022 &ndash; Present</span></div>
+<ul>
+<li>Grew a mobile detailing business to about 1,000 vehicles and 100+ clients, including dealerships on monthly retainers</li>
+<li>Started door to door and grew through advertising; designed and built the business&rsquo;s booking platform (see Projects)</li>
+</ul>
+</div>
+<div class="entry">
+<div class="row"><span><b>Academic Tutor</b> | <span class="sub">Tutor Teach</span></span><span>Nov 2024 &ndash; Feb 2026</span></div>
+<ul>
+<li>Tutored ~25 Grade 12 and first-year students in Python, Java and C++, covering OOP, data structures and algorithms</li>
+<li>Also taught Grade 12 and first-year math and physics</li>
+</ul>
+</div>
+<div class="entry">
+<div class="row"><span><b>Project Lead and Operations Lead (Client Projects)</b> | <span class="sub">Riipen Labs</span></span><span>Mar 2026 &ndash; Apr 2026</span></div>
+<ul>
+<li>Project Lead (EduTutor): led a customer acquisition strategy and kept delivery on schedule after two of four members left</li>
+<li>Operations Lead (Art Circle of Alberta): built a revenue strategy and led a new Next.js website</li>
+</ul>
+</div>
+<div class="entry">
+<div class="row"><span><b>Hour of Code Volunteer</b> | <span class="sub">Dr. Davey Elementary School, Hamilton, ON</span></span><span>Dec 2024 &ndash; May 2025</span></div>
+<ul>
+<li>Taught elementary students programming fundamentals (sequencing, loops, conditionals) through block-based code</li>
+<li>Showed how code drives software; guided students from idea to their own working games and websites</li>
+</ul>
+</div>
 
 <h2>Projects</h2>
-<div class="row"><span><b>MXM Booking Platform</b> | <span class="tech">React, ASP.NET Core, EF Core, Azure SQL, Azure</span></span><a href="https://mxmdetailing.com">mxmdetailing.com</a></div>
+<div class="entry">
+<p><a href="https://mxmdetailing.com"><b>MXM Booking Platform</b></a> | <span class="tech">React, ASP.NET Core, EF Core, Azure SQL, Azure</span></p>
 <ul>
 <li>Built a live booking platform with real-time price estimates and in-browser photo compression that strips GPS data</li>
 <li>Secured the owner dashboard with ASP.NET Core Identity and 2FA; photos served through 5-minute expiring links</li>
 <li>Wrote 380+ automated tests (xUnit, Vitest, Playwright, axe) that gate every GitHub Actions deploy to Azure</li>
 </ul>
-<div class="row"><span><b>My Sky Flight Tracker</b> | <span class="tech">C#, ASP.NET Core, PostgreSQL, React, TypeScript, Raspberry Pi</span></span><a href="https://github.com/muzzammilamirmalick/flight-tracker">GitHub</a></div>
+</div>
+<div class="entry">
+<p><a href="https://marketpulse-muzz.azurewebsites.net"><b>MarketPulse</b></a> | <span class="tech">C#, ASP.NET Core, PostgreSQL, React, TypeScript, Claude API, Docker</span></p>
+<ul>
+<li>Built a stock watchlist that scores news with an LLM and charts sentiment against price, with rule-based signals and alerts</li>
+<li>Ran a .NET background service over swappable data sources with rate limiting, backoff and a hash-based score cache</li>
+<li>Wrote 83 tests (65 xUnit, 18 Vitest) with mocked data sources and model, run by GitHub Actions on every push</li>
+</ul>
+</div>
+<div class="entry">
+<p><a href="https://docreader-muzz.azurewebsites.net"><b>DocReader</b></a> | <span class="tech">C#, ASP.NET Core, EF Core, Azure SQL, React, TypeScript, Claude API</span></p>
+<ul>
+<li>Built a reader that extracts invoice and bank statement data into validated C# records, masking account numbers first</li>
+<li>Wrote 6 rule-based checks (totals, HST, balance reconciliation, duplicates, limits) that rerun whenever a field is edited</li>
+<li>Secured with Identity login, per-user data and rate-limited uploads; 96 tests (85 xUnit, 11 Vitest) in GitHub Actions</li>
+</ul>
+</div>
+<div class="entry">
+<p><a href="https://github.com/muzzammilamirmalick/flight-tracker"><b>My Sky Flight Tracker</b></a> | <span class="tech">C#, ASP.NET Core, PostgreSQL, React, TypeScript, Raspberry Pi</span></p>
 <ul>
 <li>Built a Raspberry Pi 5 ADS-B receiver feeding a .NET 10 background service that saves positions to PostgreSQL every 10 s</li>
-<li>Designed 8 REST endpoints over a pluggable data-source interface with OpenSky fallback; the client computes bearing and elevation to each plane; xUnit and Vitest run in GitHub Actions</li>
+<li>Designed 8 REST endpoints over a pluggable data source with OpenSky fallback; xUnit and Vitest in GitHub Actions</li>
 </ul>
-<div class="row"><span><b>BuildCoach</b> | <span class="tech">React, C#, ASP.NET Core, Claude API, Azure</span></span><a href="https://buildcoach.azurewebsites.net">buildcoach.azurewebsites.net</a></div>
-<ul>
-<li>Built an AI coding coach with 6 LLM endpoints (review, explain, debug, plan, translate, comment) on one request pipeline</li>
-<li>Validated model output for refusals, truncation and bad JSON; per-visitor rate limiting; 16 xUnit tests with a mocked model</li>
-</ul>
-<div class="row"><span><b>Gesture Control</b> | <span class="tech">Python, MediaPipe, OpenCV, Vosk, pytest</span></span><a href="https://github.com/muzzammilamirmalick/gesture-desktop">GitHub</a></div>
-<ul>
-<li>Built a Windows/macOS app that tracks both hands at 60 fps to control the mouse, windows and media playback</li>
-<li>Added custom gestures trained on my own samples and offline voice commands (Vosk); packaged with PyInstaller</li>
-</ul>
+</div>
 
-<h2>Experience</h2>
-<div class="row"><span><b>Logistics Associate, Level 3 (Acting Warehouse Supervisor)</b> | IKEA, Burlington, ON</span><span>Aug 2024 – Present</span></div>
-<ul>
-<li>Promoted through five roles to acting warehouse supervisor and keyholder; run operations when managers are off site</li>
-<li>Traced 4–5 lost labour hours per shift to two unlinked order systems; proposed an automated data sync and a route-based picking pod that management adopted, recovering that time</li>
-<li>Built a JavaScript workflow simulation to pitch the change, and a team operations dashboard (HTML, CSS, JavaScript) for orders, tasks, alerts and breaks, in daily use since Nov 2026</li>
-<li>Led the Click &amp; Collect check-in rollout as store ambassador; built a React training simulator to onboard 15+ coworkers</li>
-</ul>
-<div class="row"><span><b>Founder and Owner</b> | MXM Detailing</span><span>Jan 2022 – Present</span></div>
-<ul>
-<li>Grew a mobile detailing business to about 1,000 vehicles and 100+ clients, including dealerships on monthly retainers</li>
-</ul>
-<div class="row"><span><b>Academic Tutor</b> | Tutor Teach</span><span>Nov 2024 – Feb 2026</span></div>
-<ul>
-<li>Tutored ~25 Grade 12 and first-year students in Python, Java and C++ (OOP, data structures, algorithms), math, physics</li>
-</ul>
-<div class="row"><span><b>Client Projects</b> | Riipen Labs</span><span>Mar 2026 – Apr 2026</span></div>
-<ul>
-<li>Project Lead (EduTutor): led a customer acquisition strategy and kept delivery on schedule after two of four members left</li>
-<li>Operations Lead (Art Circle of Alberta): built a revenue strategy and led a new Next.js website</li>
-</ul>
-<div class="row"><span><b>Hour of Code Volunteer</b> | Dr. Davey Elementary School, Hamilton, ON</span><span>Dec 2024 – May 2025</span></div>
-<ul>
-<li>Taught elementary students programming logic by guiding them through building games with block-based code</li>
-</ul>
+<h2>Certifications</h2>
+<p><b>Microsoft Certified:</b> Azure Developer Associate (AZ-204), Azure AI Fundamentals (AI-900), Azure Fundamentals (AZ-900). <b>CompTIA A+</b>. <b>Foundational C# with Microsoft</b> (freeCodeCamp)</p>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+<p><b>Languages:</b> C#, Java, JavaScript, TypeScript, Python, SQL, HTML/CSS; familiar with C and C++</p>
+<p><b>Frameworks:</b> ASP.NET Core, Entity Framework Core, ASP.NET Core Identity, React, Next.js, MediaPipe</p>
+<p><b>Data and Testing:</b> PostgreSQL, SQL Server, Azure SQL, SQLite, xUnit, Vitest, Playwright, pytest</p>
+<p><b>Cloud and Tools:</b> Azure (App Service, Static Web Apps, Container Apps), GitHub Actions CI/CD, Docker, Git, Linux, Claude API</p>
+</div>
 
 </body>
 </html>

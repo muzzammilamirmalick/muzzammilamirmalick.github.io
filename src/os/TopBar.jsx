@@ -33,7 +33,7 @@ export default function TopBar() {
       </span>
       <Clock />
       <a className="topbar-link" href="/simple.html">
-        Simple view
+        Quick view
       </a>
     </header>
   );

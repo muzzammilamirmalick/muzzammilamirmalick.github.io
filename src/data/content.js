@@ -21,22 +21,15 @@ export const boot = {
   steps: ["Loading skills", "Mounting projects", "Starting detailing app"],
 };
 
-// The lines typed at the top of Simple view. Keep them under 34 letters so they fit on a phone.
-export const simpleBoot = [
-  "> open quick_view",
-  "[ OK ] Loading projects",
-  "[ OK ] Loading experience",
-  "[ OK ] Ready",
-];
-
-// The full About text. It appears in Simple view. Each string is one paragraph.
+// The full About text. Each string is one paragraph. (Not shown anywhere right now;
+// Quick view uses aboutShort.)
 export const about = [
   "I've been writing code since I was 8 and taking computers apart for almost as long. During COVID I turned that into a business, repairing phones and computers across the GTA and setting up home offices.",
   `Today I'm a ${ikeaTitle} at IKEA, where I find what slows the team down and fix it. I study Software Development at Mohawk College, and I'm happiest where code meets hardware: embedded systems, aviation and logistics.`,
   "I build things that work in the real world, and I'm looking for a May 2027 co-op where I can do that on a real team.",
 ];
 
-// The two lines the "about" terminal command prints.
+// The two lines the "about" terminal command prints. Quick view shows them too.
 export const aboutShort = [
   "I'm happiest where code meets hardware: embedded systems, aviation and logistics.",
   "I build things that work in the real world.",
@@ -109,22 +102,6 @@ export const journey = [
     status: "Live",
     link: "https://mxmdetailing.com",
     icon: "car",
-  },
-  {
-    when: "Nov 2026",
-    title: "Built gesture control for my computer",
-    detail: "Hand and voice control for my computer: both hands tracked, finger counting, gestures I train myself and offline voice commands.",
-    status: "Built",
-    link: "https://github.com/muzzammilamirmalick/gesture-desktop",
-    icon: "projects",
-  },
-  {
-    when: "Nov 2026",
-    title: "Launched BuildCoach, an AI coding coach",
-    detail: "Explains, reviews and helps debug code in plain words, and leaves the building to you.",
-    status: "Live",
-    link: "https://buildcoach.azurewebsites.net",
-    icon: "projects",
   },
   {
     when: "Nov 2026",
@@ -291,6 +268,50 @@ export const buildcoachApp = {
   },
 };
 
+// MarketPulse. Projects and Quick view read from here.
+export const marketpulseApp = {
+  name: "MarketPulse",
+  status: "Live",
+  url: "https://marketpulse-muzz.azurewebsites.net",
+  repo: "https://github.com/muzzammilamirmalick/marketpulse",
+  description:
+    "A stock watchlist that scores news with an LLM and charts sentiment against price, with rule-based signals and alerts.",
+  tech: ["C#", "ASP.NET Core", "PostgreSQL", "React", "TypeScript", "Claude API", "Docker"],
+  highlights: [
+    ".NET background service over swappable data sources, with rate limiting and backoff",
+    "Hash-based score cache and an hourly AI budget, so model costs stay capped",
+    "83 tests (xUnit and Vitest) run by GitHub Actions on every push",
+  ],
+  image: {
+    src: "/projects/marketpulse/home.webp",
+    width: 1200,
+    height: 750,
+    alt: "The MarketPulse dashboard, charting news sentiment against price for a watchlist",
+  },
+};
+
+// DocReader. Projects and Quick view read from here.
+export const docreaderApp = {
+  name: "DocReader",
+  status: "Live",
+  url: "https://docreader-muzz.azurewebsites.net",
+  repo: "https://github.com/muzzammilamirmalick/docreader",
+  description:
+    "Reads invoices and bank statements into validated records, then flags problems like wrong totals, HST errors and duplicates.",
+  tech: ["C#", "ASP.NET Core", "EF Core", "React", "TypeScript", "Claude API"],
+  highlights: [
+    "Masks account numbers before anything is sent to the model",
+    "6 rule-based checks that rerun whenever a field is edited",
+    "Identity login, per-user data and rate-limited uploads; 96 tests in GitHub Actions",
+  ],
+  image: {
+    src: "/projects/docreader/history.webp",
+    width: 1280,
+    height: 800,
+    alt: "The DocReader history page, listing sample invoices, receipts and bank statements with their flags",
+  },
+};
+
 // The two standalone tools in public/tools/. Their windows, Projects and Simple view
 // all read from here, so a change made once shows up everywhere.
 export const operationsTool = {
@@ -339,14 +360,6 @@ export const introVideo = {
 // "preview" picks the animated placeholder shown until there is a video.
 export const projects = [
   {
-    name: "Portfolio website (MuzzOS)",
-    description:
-      "A hacker desktop in the browser with a cinematic intro, draggable windows and sound design.",
-    tech: ["React", "Vite", "Motion"],
-    status: "Live",
-    preview: "desktop",
-  },
-  {
     name: mxmApp.name,
     description: mxmApp.description,
     tech: mxmApp.tech,
@@ -361,6 +374,26 @@ export const projects = [
     preview: "calendar",
   },
   {
+    name: marketpulseApp.name,
+    description: marketpulseApp.description,
+    tech: marketpulseApp.tech,
+    status: marketpulseApp.status,
+    url: marketpulseApp.url,
+    repo: marketpulseApp.repo,
+    highlights: marketpulseApp.highlights,
+    image: marketpulseApp.image,
+  },
+  {
+    name: docreaderApp.name,
+    description: docreaderApp.description,
+    tech: docreaderApp.tech,
+    status: docreaderApp.status,
+    url: docreaderApp.url,
+    repo: docreaderApp.repo,
+    highlights: docreaderApp.highlights,
+    image: docreaderApp.image,
+  },
+  {
     name: flightApp.name,
     description: flightApp.description,
     tech: flightApp.tech,
@@ -371,16 +404,6 @@ export const projects = [
     image: flightApp.screenshots[0],
     opensApp: "flight",
     opensLabel: "Screenshots",
-  },
-  {
-    name: buildcoachApp.name,
-    description: buildcoachApp.description,
-    tech: buildcoachApp.tech,
-    status: buildcoachApp.status,
-    url: buildcoachApp.url,
-    repo: buildcoachApp.repo,
-    highlights: buildcoachApp.highlights, // Only Simple view lists these.
-    image: buildcoachApp.image,
   },
   {
     name: operationsTool.name,
@@ -401,15 +424,6 @@ export const projects = [
     image: trainingTool.image,
     opensApp: "training",
     opensLabel: "Open simulator",
-  },
-  {
-    name: "Gesture control",
-    description:
-      "Control my computer with my hands and voice. It tracks both hands at 60 fps, counts fingers, learns gestures I record and changes controls for the app in front. Voice runs offline.",
-    tech: ["Python", "MediaPipe", "OpenCV", "Vosk", "PyInstaller", "pytest"],
-    status: "Built",
-    repo: "https://github.com/muzzammilamirmalick/gesture-desktop",
-    preview: "hand",
   },
 ];
 

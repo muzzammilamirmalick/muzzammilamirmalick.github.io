@@ -85,7 +85,7 @@ export default function App() {
 
       {/* The first stop for keyboards and screen readers. Hidden until it has focus. */}
       <a className="skip-link" href="/simple.html">
-        Skip to Simple view
+        Skip to Quick view
       </a>
 
       {/* Early in the page, so keyboard users can reach it quickly. */}

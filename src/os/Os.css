@@ -290,18 +290,74 @@
   background: var(--surface);
 }
 
-.phone-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr));
-  gap: 0.5rem;
+.phone-section-title {
+  margin: 0.25rem 0 0.5rem 0.25rem;
+  color: var(--amber-dim);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.phone-dock {
-  justify-content: space-around;
+/* One card per group, with a thin line between rows, like a phone's settings list. */
+.phone-list {
+  overflow: hidden;
+  border: 1px solid var(--window-line);
+  border-radius: 8px;
+  background: var(--surface);
 }
 
-.phone-dock .app-icon-label {
-  font-size: 0.625rem;
+.app-icon-row {
+  flex-direction: row;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0;
+  text-align: left;
+}
+
+.app-icon-row + .app-icon-row {
+  border-top: 1px solid var(--line);
+}
+
+.app-icon-row .app-icon-tile {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.app-icon-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.app-icon-row .app-icon-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.app-icon-hint {
+  color: var(--amber-dim);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+/* The "back" arrow turned around, so each row reads as "opens something". */
+.app-icon-chevron {
+  display: flex;
+  color: var(--amber-dim);
+  transform: rotate(180deg);
+}
+
+.app-icon-row:active {
+  background: rgba(255, 176, 0, 0.06);
 }
 
 /* Full-screen apps sit above the top bar and dock. */
